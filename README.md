@@ -32,7 +32,7 @@ Verified run: 4 CDC micro-batches through the orchestration DAG (all SUCCESS), *
 - **Data-quality expectations.** A DLT-style `expect_or_drop` gate quarantines rows failing critical checks (negative amounts, bad status) before they reach silver, logging results to `ops.dq_results`.
 - **Orchestration DAG.** Tasks declare dependencies; the runner topologically orders them, retries on failure, and skips downstream tasks when an upstream one fails — the Databricks Workflow pattern.
 - **Governance.** Unity Catalog namespaces with least-privilege grants, PII column tags, and lineage ([`src/governance.py`](src/governance.py), [`infra/unity_catalog.tf`](infra/unity_catalog.tf)).
-- **CI/CD.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) tests the mirror + syntax-checks the PySpark, validates the Asset Bundle, and deploys on `main`; [`databricks.yml`](databricks.yml) is the DAB; [`infra/`](infra/) provisions the catalog with Terraform.
+- **CI/CD.** [`ci/github-actions-ci.yml`](ci/github-actions-ci.yml) tests the mirror + syntax-checks the PySpark, validates the Asset Bundle, and deploys on `main`; [`databricks.yml`](databricks.yml) is the DAB; [`infra/`](infra/) provisions the catalog with Terraform.
 
 ## Structure
 
@@ -45,7 +45,7 @@ src/governance.py        Unity Catalog model (schemas, grants, PII tags, lineage
 src/run_pipeline.py      end-to-end orchestrated run
 sql/delta_merge.sql      Databricks MERGE (SCD1 + SCD2)   sql/gold_marts.sql  curated marts
 databricks.yml           Databricks Asset Bundle (jobs, clusters, schedule)
-.github/workflows/ci.yml CI/CD: test -> validate bundle -> deploy
+ci/github-actions-ci.yml CI/CD: test -> validate bundle -> deploy
 infra/unity_catalog.tf   Terraform: catalog, schemas, grants
 tests/test_pipeline.py   10 tests across merge/SCD2/idempotency/DQ/DAG/governance
 ```
