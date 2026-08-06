@@ -1,0 +1,5 @@
+duckdb>=1.0
+pandas>=2.0
+pytest>=7.0
+# The DuckDB mirror runs the CDC-merge logic offline. Production targets:
+# pyspark>=3.5, delta-spark>=3.0 (Databricks Runtime 15.4+), databricks-cli (DABs).

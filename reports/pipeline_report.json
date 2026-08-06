@@ -1,0 +1,61 @@
+{
+  "batches_processed": 4,
+  "silver_current_awards": 1743,
+  "scd2_history_rows": 2490,
+  "awards_with_multiple_versions": 617,
+  "dq_expectations_failed": 8,
+  "idempotent_reprocess_skipped": true,
+  "dag_all_succeeded": true,
+  "gold_spend_by_agency": [
+    {
+      "agency": "EPA",
+      "awards": 305,
+      "total_amount": 802614695.86,
+      "avg_amount": 2631523.59
+    },
+    {
+      "agency": "DOT",
+      "awards": 291,
+      "total_amount": 770756663.3,
+      "avg_amount": 2648648.33
+    },
+    {
+      "agency": "USDA",
+      "awards": 294,
+      "total_amount": 764617103.54,
+      "avg_amount": 2600738.45
+    },
+    {
+      "agency": "DOE",
+      "awards": 303,
+      "total_amount": 753305717.73,
+      "avg_amount": 2486157.48
+    },
+    {
+      "agency": "HHS",
+      "awards": 290,
+      "total_amount": 745666898.83,
+      "avg_amount": 2571265.17
+    },
+    {
+      "agency": "NSF",
+      "awards": 260,
+      "total_amount": 615860012.49,
+      "avg_amount": 2368692.36
+    }
+  ],
+  "governance": {
+    "catalog": "grants_platform",
+    "schemas": [
+      "bronze",
+      "silver",
+      "gold"
+    ],
+    "pii_tagged_columns": [
+      "silver.awards_current.recipient_id"
+    ],
+    "lineage_edges": 4,
+    "batches_checkpointed": 4,
+    "dq_expectations_failed": 8
+  }
+}
